@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "@fontsource/oswald/latin-500.css";
+@import "@fontsource/oswald/latin-600.css";
+@import "@fontsource/oswald/latin-700.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/source-sans-3/latin-700.css";
+
+@theme {
+  --color-charcoal: #111417;
+  --color-slate: #1b2026;
+  --color-amber: #d99a26;
+  --color-gold: #eab308;
+  --color-paper: #f8f7f4;
+  --color-ink: #1a1d21;
+  --color-muted: #5c6168;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+section[id],
+#inquiry {
+  scroll-margin-top: 6.5rem;
+}
+
+.topo-grid {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(217, 154, 38, 0.16), transparent 28%),
+    radial-gradient(circle at 82% 70%, rgba(234, 179, 8, 0.1), transparent 32%),
+    linear-gradient(180deg, rgba(17, 20, 23, 0.2), rgba(17, 20, 23, 0.55));
+}

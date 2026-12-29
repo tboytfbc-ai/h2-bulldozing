@@ -18,17 +18,12 @@ npm run preview
 
 The build command is `tsc --noEmit && vite build`. Output is written to `dist`.
 
-## Netlify
+## Deploy to Cloudflare Pages
 
-This repository is ready for Netlify Git continuous deployment.
+1. Create a Pages project from this repository.
+2. Confirm build settings: command `npm run build`, publish directory `dist`.
 
-- Build command: `npm run build`
-- Publish directory: `dist`
-- Settings live in `netlify.toml`
-
-The project inquiry form uses Netlify Forms (`h2-bulldozing-inquiry`). After the first deploy, enable **Forms → Enable form detection** in the Netlify UI if it is not already on, then redeploy so submissions are accepted.
-
-A static skeleton lives at `public/__forms.html` so Netlify can register every field from the React-rendered form.
+The project inquiry form posts to the default Google Apps Script relay for `sales@holtfarmsdirect.com`. Set `VITE_EMAIL_RELAY_URL` only if you need to override that default relay URL.
 
 ## Contact
 

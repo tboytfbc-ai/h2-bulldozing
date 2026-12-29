@@ -13,12 +13,28 @@ type InquiryFormProps = {
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-function encodeForm(form: HTMLFormElement) {
-  const params = new URLSearchParams();
-  new FormData(form).forEach((value, key) => {
-    params.append(key, String(value));
+const DEFAULT_EMAIL_RELAY_URL =
+  "https://script.google.com/macros/s/AKfycbzakW7d4cCia25nhYPIAPNmhFduf5LA15vm1-cJxwzT30aKthbzubWLvrMoZKiSIzzD/exec";
+
+function inquiryPayload(formData: FormData): Record<string, string> {
+  const payload: Record<string, string> = {};
+  formData.forEach((value, key) => {
+    const next = String(value);
+    payload[key] = payload[key] ? `${payload[key]}, ${next}` : next;
   });
-  return params.toString();
+
+  const services = payload["service[]"] ?? payload.service ?? "";
+  payload.source = "H2 Bulldozing";
+  payload["form-name"] = "h2-bulldozing-inquiry";
+  payload.subject = "H2 Bulldozing project inquiry";
+  payload.summary = services
+    ? `H2 Bulldozing dozing inquiry: ${services}`
+    : "H2 Bulldozing dozing inquiry";
+  if (services) {
+    payload.service = services;
+  }
+
+  return payload;
 }
 
 export function InquiryForm({ selectedServices }: InquiryFormProps) {
@@ -57,38 +73,33 @@ export function InquiryForm({ selectedServices }: InquiryFormProps) {
     }
 
     const form = event.currentTarget;
+    const formData = new FormData(form);
+    const botField = String(formData.get("bot-field") ?? "");
+
+    if (botField !== "") {
+      setStatus("success");
+      form.reset();
+      setServices([]);
+      return;
+    }
+
     setStatus("submitting");
 
+    const relayUrl =
+      import.meta.env.VITE_EMAIL_RELAY_URL || DEFAULT_EMAIL_RELAY_URL;
+    const payload = inquiryPayload(formData);
+
     try {
-      const response = await fetch("/__forms.html", {
+      await fetch(relayUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encodeForm(form),
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
       });
-
-      const isLocalPreview =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1";
-
-      if (response.ok || isLocalPreview) {
-        setStatus("success");
-        form.reset();
-        setServices([]);
-        return;
-      }
-
-      setStatus("error");
-      setError("We could not send the inquiry. Please call us and we will take the details.");
+      setStatus("success");
+      form.reset();
+      setServices([]);
     } catch {
-      const isLocalPreview =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1";
-      if (isLocalPreview) {
-        setStatus("success");
-        form.reset();
-        setServices([]);
-        return;
-      }
       setStatus("error");
       setError("We could not send the inquiry. Please call us and we will take the details.");
     }
@@ -164,12 +175,12 @@ export function InquiryForm({ selectedServices }: InquiryFormProps) {
         <form
           name="h2-bulldozing-inquiry"
           method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
           onSubmit={handleSubmit}
           className="rounded-md border border-charcoal/10 bg-white p-6 shadow-sm sm:p-8"
         >
+          <input type="hidden" name="source" value="H2 Bulldozing" />
           <input type="hidden" name="form-name" value="h2-bulldozing-inquiry" />
+          <input type="hidden" name="subject" value="H2 Bulldozing project inquiry" />
           <p className="hidden">
             <label>
               Leave this field blank

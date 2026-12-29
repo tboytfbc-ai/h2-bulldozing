@@ -14,40 +14,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Static skeleton so Netlify can detect the React-rendered inquiry form -->
-    <form
-      name="h2-bulldozing-inquiry"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      hidden
-    >
-      <input type="hidden" name="form-name" value="h2-bulldozing-inquiry" />
-      <input name="bot-field" />
-      <input name="name" />
-      <input name="phone" />
-      <input name="email" />
-      <input name="location" />
-      <select name="property-type">
-        <option>Residential</option>
-        <option>Farm / Rural Property</option>
-        <option>Commercial / Site Improvement</option>
-      </select>
-      <select name="service[]" multiple>
-        <option>Earthwork &amp; excavation</option>
-        <option>Land clearing</option>
-        <option>Grading &amp; leveling</option>
-        <option>Driveways &amp; access</option>
-        <option>Ponds &amp; drainage</option>
-        <option>Site preparation</option>
-        <option>Culvert / Rock / Driveway</option>
-      </select>
-      <select name="timeline">
-        <option>As soon as possible</option>
-        <option>Next 1–3 months</option>
-        <option>Flexible / Planning ahead</option>
-      </select>
-      <textarea name="details"></textarea>
-    </form>
   </body>
 </html>

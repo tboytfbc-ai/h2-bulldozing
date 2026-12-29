@@ -1,6 +1,5 @@
 export const PHONE_DISPLAY = "(573) 691-9187";
 export const PHONE_TEL = "tel:+15736919187";
-export const LOGO_SRC = "/images/H2-Bulldozing-Logo-Transparent.png";
 export const FACEBOOK_URL = "https://www.facebook.com/H2bulldozing";
 
 export const SERVICES = [

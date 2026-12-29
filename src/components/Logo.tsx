@@ -1,17 +1,17 @@
-import { LOGO_SRC } from "../data";
-
 type LogoProps = {
   className?: string;
 };
 
-export function Logo({ className = "h-14 w-auto" }: LogoProps) {
+export function Logo({ className }: LogoProps) {
   return (
-    <img
-      src={LOGO_SRC}
-      alt="H2 Bulldozing"
-      className={className}
-      width={220}
-      height={88}
-    />
+    <span className={className ? `brand ${className}` : "brand"}>
+      <span className="mark">
+        H<span>2</span>
+      </span>
+      <span className="brandtext">
+        BULLDOZING
+        <small>A HOLT FARMS COMPANY</small>
+      </span>
+    </span>
   );
 }

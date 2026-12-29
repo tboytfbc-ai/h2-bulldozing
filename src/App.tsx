@@ -22,7 +22,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-paper">
+    <>
       <Header />
       <main id="main">
         <Hero />
@@ -31,6 +31,6 @@ export default function App() {
         <InquiryForm selectedServices={selectedServices} />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

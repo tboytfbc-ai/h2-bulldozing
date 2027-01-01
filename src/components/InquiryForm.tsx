@@ -13,9 +13,6 @@ type InquiryFormProps = {
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const DEFAULT_EMAIL_RELAY_URL =
-  "https://script.google.com/macros/s/AKfycbzakW7d4cCia25nhYPIAPNmhFduf5LA15vm1-cJxwzT30aKthbzubWLvrMoZKiSIzzD/exec";
-
 function inquiryPayload(formData: FormData): Record<string, string> {
   const payload: Record<string, string> = {};
   formData.forEach((value, key) => {
@@ -85,17 +82,15 @@ export function InquiryForm({ selectedServices }: InquiryFormProps) {
 
     setStatus("submitting");
 
-    const relayUrl =
-      import.meta.env.VITE_EMAIL_RELAY_URL || DEFAULT_EMAIL_RELAY_URL;
     const payload = inquiryPayload(formData);
 
     try {
-      await fetch(relayUrl, {
+      const response = await fetch("/api/inquiry", {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (!response.ok) throw new Error("Inquiry was not accepted.");
       setStatus("success");
       form.reset();
       setServices([]);
